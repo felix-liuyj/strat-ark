@@ -65,7 +65,7 @@ cp .env.compose.example .env
 docker compose up -d --build
 ```
 
-按需写入演示账号和内置策略：
+按需幂等补齐套餐、引擎目录和内置策略；此命令不会创建账号：
 
 ```sh
 docker compose exec backend python -m scripts.seed
@@ -221,7 +221,7 @@ cd strat-ark-backend
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
 
-生产启动前应从 `.env.compose.example` 建立部署配置，并为数据库、JWT、`ENCRYPT_KEY`、支付及已启用的外部服务注入真实值。
+生产启动前应从 `.env.compose.example` 建立部署配置，填写数据库、CORS、JWT、`ENCRYPT_KEY` 与已启用的外部服务凭据，并显式指定 PostgreSQL、Redis、Python、Node、Nginx、Freqtrade 和 TradingAgents 镜像引用。稳定发布建议使用不可变 digest。
 
 ### Web 前端静态部署与 SPA fallback
 

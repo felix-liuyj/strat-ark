@@ -212,6 +212,12 @@ npm run i18n:check
 npm run build
 ```
 
+跨仓契约核对（依赖后端 Poetry 环境与前端 `node_modules/typescript`）：
+
+```sh
+node scripts/check-contracts.mjs
+```
+
 ## 生产部署
 
 ### 全栈容器
